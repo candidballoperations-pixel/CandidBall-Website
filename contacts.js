@@ -4,6 +4,6 @@ const contacts = {
   "Email": "nemibullastudios@gmaill.com",
   "Twitter": "",
   "Facebook": "",
-  "TikTok": "",
-  "Developer email": ""
+  "TikTok": "https://www.tiktok.com/@candidconvosmtd",
+  "Developer email": "nemibullastudios@gmaill.com"
 };

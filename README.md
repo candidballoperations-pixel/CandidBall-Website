@@ -2,9 +2,10 @@
 
 Open index.html directly in Chrome for a static preview.
 
-- Set the banner path (for example, "assets/banner.jpg") and description in content.js. Leave room at the bottom right of the banner for the Nemibulla credit.
+- Set the square group photo and About text in content.js. Add the full HTTPS store link to the matching image in app.stores in content.js. A blank link displays the badge without making it clickable.
+- Paste full https://www.tiktok.com/@username/video/123 URLs into videos in content.js. Save each cover as assets/123.jpg using the video ID in place of 123. The player loads only when clicked. Set the follow link in contacts.js.
 - Edit contacts.js to change the footer bubbles on every page. Use email addresses, mailto: links or full https:// URLs. Empty values leave the labels inactive.
-- Keep privacy-policy.html and terms.html in sync with privacyandterm.swift.
+- Keep privacy-policy.html and terms.html in sync with the app’s legal text.
 
 ## Screenshots
 

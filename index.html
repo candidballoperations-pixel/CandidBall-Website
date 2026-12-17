@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CandidBall</title>
+<link rel="icon" type="image/png" href="assets/AppIcon.png">
 <link rel="stylesheet" href="style.css">
 <script defer src="content.js"></script>
 <script defer src="assets/screenshots.js"></script>
@@ -13,35 +14,40 @@
 <body>
 <header></header>
 <main>
-<div class="banner">
-  <div class="placeholder">
-    <div><span class="label">App banner</span><strong>CandidBall</strong></div>
-    <svg viewBox="0 0 560 400" aria-hidden="true">
-      <g fill="none" stroke="white" opacity=".5" transform="rotate(-23 280 200)">
-        <ellipse cx="280" cy="200" rx="310" ry="122"/>
-        <ellipse cx="280" cy="200" rx="330" ry="142"/>
-        <ellipse cx="280" cy="200" rx="350" ry="162"/>
-      </g>
-      <g transform="rotate(10 280 200)">
-        <rect x="156" y="61" width="272" height="305" rx="15" fill="#242a79"/>
-        <rect x="146" y="51" width="272" height="305" rx="15" fill="#fffdf4"/>
-        <rect x="162" y="67" width="240" height="232" rx="6" fill="#bfe6ff"/>
-        <circle cx="330" cy="137" r="42" fill="#ffb057"/>
-        <path d="M162 183 Q215 139 287 213 T402 229 V299 H162Z" fill="#8597ff"/>
-        <path d="M162 282 Q222 277 288 215 T402 187 V293 Q402 299 396 299 H168 Q162 299 162 293Z" fill="#3442b8"/>
-      </g>
-      <path id="star" fill="#ffdf60" d="M120 48Q124 104 178 108Q124 112 120 168Q116 112 62 108Q116 104 120 48"/>
-      <use href="#star" transform="translate(370 205) scale(.7)"/>
-      <circle cx="477" cy="92" r="9" fill="white"/><circle cx="73" cy="305" r="12" fill="#ffa480"/>
-    </svg>
+<section id="about">
+  <div class="intro">
+    <h1>About CandidBall</h1>
+    <p></p>
   </div>
-</div>
-<section id="about"><h1>About CandidBall</h1><p></p></section>
-<section id="screenshots">
-<div class="row"><h2>Screenshots</h2><div class="controls">
-<button aria-label="Previous screenshot"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button aria-label="Next screenshot"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-</div></div>
+</section>
+<section id="showcase" aria-label="Explore CandidBall" aria-roledescription="carousel">
+  <div class="switcher">
+    <button aria-label="Previous section" data-step="-1">←</button>
+    <div class="choices">
+      <button aria-controls="candidball" aria-pressed="true">CandidBall</button>
+      <button aria-controls="screenshots" aria-pressed="false">In action</button>
+      <button aria-controls="watch" aria-pressed="false">Watch CandidConvos</button>
+    </div>
+    <button aria-label="Next section" data-step="1">→</button>
+  </div>
+  <section id="candidball" aria-labelledby="game-title">
+    <div class="game-copy">
+      <span>From CandidConvos</span>
+      <h2 id="game-title">CandidBall</h2>
+      <p>One phone. Your mates. Who knows football best?</p>
+      <div class="stores" hidden></div>
+    </div>
+  </section>
+<section id="screenshots" hidden>
+<h2>In Action</h2>
 <div class="gallery" tabindex="0" role="region" aria-label="App screenshots"></div>
+</section>
+<section id="watch" hidden aria-labelledby="watch-title">
+  <h2 id="watch-title">Watch CandidConvos</h2>
+  <p id="player-note">Playing a video connects you to TikTok, which may use cookies and collect data about your visit.</p>
+  <div class="clips" tabindex="0" role="region" aria-label="CandidConvos videos"></div>
+  <a class="contact follow">Follow us on TikTok ↗</a>
+</section>
 </section>
 </main>
 <footer id="contact"></footer>
