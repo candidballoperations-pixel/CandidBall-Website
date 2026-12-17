@@ -1,0 +1,73 @@
+* { box-sizing:border-box }
+body { margin:auto; width:min(92%,1180px); background:#faf9f5; color:#151731; font:16px/1.5 Arial,sans-serif }
+header,.row,nav,.brand,.credit,#links,.controls { display:flex; align-items:center }
+header,.row { justify-content:space-between; gap:20px }
+header { padding:24px 0 }
+nav,#links { gap:clamp(15px,3vw,36px); font-weight:600; font-size:15px }
+a { color:inherit; text-decoration:none }
+a:hover { text-decoration:underline }
+.brand { gap:9px; font-size:26px; font-weight:900; letter-spacing:-1.6px }
+.contact,button { border-radius:50px; background:#151731; color:white; padding:11px 20px }
+.banner { position:relative; overflow:hidden; border-radius:30px; background:#5362ed }
+img { display:block; width:100% }
+.placeholder { display:flex; align-items:center; padding-left:6%; color:white; background:linear-gradient(115deg,#3947d7,#727cff) }
+.placeholder>div { width:52%; z-index:1 }
+.placeholder svg { width:48% }
+strong { display:block; font-size:min(8.5vw,110px); letter-spacing:-.08em; line-height:1.15 }
+.label { display:flex; align-items:center; gap:10px; text-transform:uppercase; letter-spacing:3px; font-size:12px; font-weight:bold }
+.label:before { content:""; width:30px; height:2px; background:#ffdf60 }
+.credit { gap:4px; font-size:14px; font-weight:bold }
+.banner .credit { position:absolute; right:18px; bottom:14px; background:#151731db; border-radius:30px; color:white; padding:6px 12px; font-size:12px }
+section,footer { padding:46px 0 }
+#about { display:grid; grid-template-columns:40% 1fr; align-items:start; border-bottom:1px solid #dddde3 }
+h1,h2 { margin:0; font-size:clamp(30px,3.3vw,44px); letter-spacing:-.055em; line-height:1.15 }
+p { font-size:19px; color:#535668; margin:0; max-width:62ch; line-height:1.6 }
+.controls { gap:10px }
+button { cursor:pointer; width:46px; height:46px; padding:0; font-size:24px; border:1px solid transparent }
+button:disabled { background:transparent; color:#88899a; border-color:#ceced6; cursor:default }
+button:enabled:hover,.contact:hover { background:#4655dc }
+.gallery { display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; margin-top:28px; scrollbar-width:none }
+.gallery>div { flex:0 0 calc((100% - 60px)/4); scroll-snap-align:start; background:#dce1ff; border-radius:22px; overflow:hidden; display:grid; place-items:center }
+.gallery>div:nth-child(3n+2) { background:#ffdecc }
+.gallery>div:nth-child(3n) { background:#cfefdf }
+.gallery>div:nth-child(4n) { background:#ffe9ae }
+.phone { position:relative; display:grid; justify-items:center; align-content:center; gap:10px; width:79%; aspect-ratio:1/2; margin:14% auto -14%; border:5px solid #181b35; border-radius:32px; background:#ffffff70; color:#484b66; font-weight:bold }
+.phone:before { content:""; position:absolute; top:10px; width:30%; height:14px; border-radius:20px; background:#181b35 }
+footer { border-top:1px solid #dddde3 }
+.bottom { margin-top:32px }
+.bottom nav { font-size:14px; color:#535668 }
+.legal { min-height:60vh; padding:60px 0; overflow-wrap:anywhere }
+.legal h1,.legal h2 { margin-top:32px }
+.legal p { max-width:none; margin-top:16px }
+.legal p a { text-decoration:underline }
+.legal li + li { margin-top:8px }
+@media(prefers-reduced-motion:no-preference) { .gallery { scroll-behavior:smooth } }
+@media(max-width:900px) {
+.gallery>div { flex-basis:calc((100% - 40px)/3) }
+footer .row { flex-direction:column }
+#about { display:block }
+p { margin-top:16px }
+}
+@media(max-width:650px) {
+header { flex-direction:column; gap:12px; padding:16px 0 }
+nav,#links { font-size:14px; flex-wrap:wrap; justify-content:center }
+.contact { padding:7px 12px }
+.placeholder { flex-direction:column; padding:30px 0 34px }
+.placeholder>div { width:auto }
+.label { justify-content:center; font-size:10px }
+strong { font-size:15vw }
+.placeholder svg { width:82% }
+.banner .credit { bottom:9px; right:10px }
+section,footer { padding:30px 0 }
+p { font-size:17px }
+.gallery>div { flex-basis:74% }
+button { width:38px; height:38px }
+.controls { gap:5px }
+.row { gap:8px }
+.phone { max-width:240px }
+}
+.controls button:not([hidden]) { display:grid; place-items:center }
+#links { gap:10px; flex-wrap:wrap; justify-content:center }
+#links > * { padding:10px 17px; border-radius:999px; background:#e5e8ff; color:#303998 }
+#links a:is(:hover,:focus-visible) { color:white; background:#4655dc; text-decoration:none }
+#links span { color:#565979; background:#ebecf4 }
