@@ -138,19 +138,12 @@ if (about) {
   followHash();
 
   const gallery = document.querySelector('.gallery');
-  const shots = screenshotPaths.length ? screenshotPaths : Array(5).fill('');
-  for (const [index, src] of shots.entries()) {
-    const alt = 'Screenshot ' + String(index + 1).padStart(2, '0');
+  for (const [index, src] of screenshotPaths.entries()) {
     const card = document.createElement('div');
-    if (src) {
-      const image = new Image();
-      image.src = src;
-      image.alt = alt;
-      card.append(image);
-    } else {
-      card.innerHTML = '<div class="phone"><svg width="44" height="44" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="32" height="30" rx="6"/><circle cx="14" cy="15" r="3"/><path d="m5 29 8-6 5 4 9-10 9 9"/></svg></div>';
-      card.firstChild.append(alt);
-    }
+    const image = new Image();
+    image.src = src;
+    image.alt = 'CandidBall screenshot ' + (index + 1);
+    card.append(image);
     gallery.append(card);
   }
 }

@@ -46,8 +46,6 @@ button:enabled:hover,.contact:hover { background:#4655dc }
 .gallery>div:nth-child(3n+2) { background:#ffdecc }
 .gallery>div:nth-child(3n) { background:#cfefdf }
 .gallery>div:nth-child(4n) { background:#ffe9ae }
-.phone { position:relative; display:grid; justify-items:center; align-content:center; gap:10px; width:79%; aspect-ratio:1/2; margin:14% auto -14%; border:5px solid #181b35; border-radius:32px; background:#ffffff70; color:#484b66; font-weight:bold }
-.phone:before { content:""; position:absolute; top:10px; width:30%; height:14px; border-radius:20px; background:#181b35 }
 footer { border-top:1px solid #dddde3 }
 .bottom { margin-top:32px }
 .bottom nav { font-size:14px; color:#535668 }
@@ -75,7 +73,6 @@ p { font-size:17px }
 .gallery>div { flex-basis:74% }
 button { width:38px; height:38px }
 .row { gap:8px }
-.phone { max-width:240px }
 }
 #links { gap:10px; flex-wrap:wrap; justify-content:center }
 #links > * { padding:10px 17px; border-radius:999px; background:#e5e8ff; color:#303998 }

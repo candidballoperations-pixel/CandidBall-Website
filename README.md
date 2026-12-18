@@ -9,8 +9,8 @@ Open index.html directly in Chrome for a static preview.
 
 ## Screenshots
 
-Put PNG, JPG, JPEG, WebP, AVIF or GIF files in assets/screenshots/. Use names such as 1.png, 2.png and 10.png to set the order. An empty folder shows five placeholders.
+Put PNG, JPG, JPEG, WebP, AVIF or GIF files in assets/screenshots/. Use names such as 1.png, 2.png and 10.png to set the order.
 
 Run `python3 screenshots.py --preview` from this folder and open http://localhost:8000 in Chrome. Refresh after adding, removing or renaming screenshots. Press Control+C to stop.
 
-For direct file preview or static hosting, run `python3 screenshots.py` after changing screenshots. Include the generated assets/screenshots.js and the images when deploying. The published static site needs no Python server.
+For direct file preview or static hosting, run `python3 screenshots.py` after changing screenshots. Update the version after assets/screenshots.js?v= in index.html when publishing a new list. Include the generated assets/screenshots.js and the images when deploying. The published static site needs no Python server.
