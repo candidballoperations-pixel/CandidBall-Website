@@ -23,6 +23,12 @@ def update():
 
 
 class Preview(SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        route = urlsplit(path).path
+        if route in ("/terms", "/privacy-policy"):
+            path = route + ".html"
+        return super().translate_path(path)
+
     def send_head(self):
         if urlsplit(self.path).path == "/assets/screenshots.js":
             update()

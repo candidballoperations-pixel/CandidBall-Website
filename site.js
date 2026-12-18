@@ -5,6 +5,21 @@ document.querySelector('header').innerHTML = brand + `
 document.querySelector('footer').innerHTML = `
 <div class="row">${brand}<div id="links"></div></div>
 <div class="row bottom"><nav aria-label="Legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></nav>${credit}</div>`;
+// Keep .html links for direct file previews. GitHub Pages serves clean paths.
+if (location.protocol !== 'file:') {
+  function cleanPath(url) {
+    url.pathname = url.pathname.replace(/\/index\.html$/, '/')
+      .replace(/\/(terms|privacy-policy)\.html$/, '/$1');
+    if (url.hash === '#about') url.hash = '';
+    return url;
+  }
+  for (const link of document.querySelectorAll('a[href^="index.html"], footer a[href$=".html"]')) {
+    link.href = cleanPath(new URL(link.href)).href;
+  }
+  const current = cleanPath(new URL(location.href));
+  if (current.href !== location.href) history.replaceState(null, '', current.href);
+}
+
 for (const [label, value] of Object.entries(contacts)) {
   const href = value.trim();
   const target = /^(https?:\/\/|mailto:)/i.test(href) ? href :
@@ -110,7 +125,7 @@ if (about) {
     showPanel(index);
     showcase.scrollIntoView();
   }
-  document.querySelectorAll('a[href="index.html#screenshots"]').forEach(link => {
+  document.querySelectorAll('header a[href$="#screenshots"]').forEach(link => {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
