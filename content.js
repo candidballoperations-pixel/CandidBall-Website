@@ -2,7 +2,7 @@ const app = {
   aboutPhoto: "assets/CandidConvosPhoto.JPG",
   // Paste the App Store URL between the empty quotes. Copy a row for each additional badge.
   stores: [
-    { image: "assets/appleAppStore.png", link: "", alt: "Download CandidBall on the App Store" }
+    { image: "assets/appleAppStore.png", link: "https://apps.apple.com/gb/app/candid-ball/id6847443611", alt: "Download CandidBall on the App Store" }
   ],
   videos: [
     "https://www.tiktok.com/@candidconvosmtd/video/7667609560185654561",
