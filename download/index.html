@@ -3,10 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0; url=https://apps.apple.com/gb/app/candid-ball/id6847443611">
 <title>Download CandidBall</title>
+<link rel="icon" href="../assets/AppIcon.png">
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#151731; background:#faf9f5; font:17px/1.45 Arial,sans-serif }
+main { width:min(100%,480px); margin:auto; padding:clamp(16px,5vw,28px); text-align:center }
+header { background:#f4ec48; border-radius:28px; padding:32px 16px }
+img { display:block; margin:auto; border-radius:22% }
+h1 { margin:12px 0 0; font-size:42px; letter-spacing:-2px }
+h2 { font-size:23px; letter-spacing:-.7px; margin:26px 0 12px }
+ol { text-align:left; padding-left:30px; margin:0 0 24px }
+li { padding:5px 0 5px 4px }
+li::marker { font-weight:bold }
+p { margin:0 }
+button, a { display:block; background:#151731; color:white; border:0; border-radius:30px; font:inherit; font-weight:bold; padding:15px; cursor:pointer; width:100%; text-decoration:none }
+[hidden] { display:none }
+#store { margin-top:24px }
+#status { margin:12px auto; font-size:16px; color:#535668 }
+input { width:100%; font:inherit; padding:10px }
+</style>
 </head>
 <body>
-<p><a href="https://apps.apple.com/gb/app/candid-ball/id6847443611">Download CandidBall on the App Store</a></p>
+<main>
+  <header>
+    <img src="../assets/AppIcon.png" width="92" height="92" alt="">
+    <h1>CandidBall</h1>
+    <p>Who really knows football?</p>
+  </header>
+  <a id="store" href="https://apps.apple.com/gb/app/candid-ball/id6847443611">Open in the App Store</a>
+  <h2 id="help">Having trouble in TikTok?</h2>
+  <ol>
+    <li>Tap <strong>•••</strong> in the top right of TikTok.</li>
+    <li>Choose <strong>Open in browser</strong> to continue to the App Store.</li>
+  </ol>
+  <button id="copy" hidden>Copy App Store link</button>
+  <p id="status" role="status">You can also search for <strong>Candid Ball</strong> in the App Store.</p>
+  <input id="url" aria-label="App Store link" readonly hidden>
+</main>
+<script>
+const store = document.querySelector('#store');
+const copy = document.querySelector('#copy');
+const statusText = document.querySelector('#status');
+const url = document.querySelector('#url');
+
+copy.hidden = false;
+copy.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(store.href);
+    statusText.textContent = 'Link copied. Paste it into Safari to open the App Store.';
+    url.hidden = true;
+  } catch {
+    statusText.textContent = 'Press and hold the link to copy it, then paste it into Safari.';
+    url.value = store.href;
+    url.hidden = false;
+    url.select();
+  }
+});
+
+if (/TikTok|musical_ly|BytedanceWebview|trill\//i.test(navigator.userAgent)) {
+  store.hidden = true;
+  document.querySelector('#help').textContent = 'Download on your iPhone';
+} else {
+  location.replace(store.href);
+}
+</script>
 </body>
 </html>
