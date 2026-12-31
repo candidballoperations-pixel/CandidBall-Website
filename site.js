@@ -10,7 +10,6 @@ if (location.protocol !== 'file:') {
   function cleanPath(url) {
     url.pathname = url.pathname.replace(/\/index\.html$/, '/')
       .replace(/\/(terms|privacy-policy)\.html$/, '/$1');
-    if (url.hash === '#about') url.hash = '';
     return url;
   }
   for (const link of document.querySelectorAll('a[href^="index.html"], footer a[href$=".html"]')) {
